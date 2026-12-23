@@ -1,0 +1,17 @@
+{
+ "$comment": "Every key plan_explode.py accepts, at its default. Copy, keep what you change, delete the rest.",
+ "directions": ["+Z", "-Z", "+X", "-X", "+Y", "-Y"],
+ "axes": {},
+ "gap": null,
+ "gap_ratio": 0.12,
+ "view_elevation": null,
+ "reveal": 0.5,
+ "tolerance": null,
+ "easing": "smootherstep",
+ "overlap": 0.6,
+ "explode_seconds": 2.0,
+ "hold_start_seconds": 0.5,
+ "hold_seconds": 1.0,
+ "reassemble_seconds": 1.5,
+ "tail_seconds": 0.5
+}

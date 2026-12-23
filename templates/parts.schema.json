@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Parts file for plan_explode.py",
+ "type": "object",
+ "required": ["parts"],
+ "properties": {
+  "units": {"type": "string", "description": "Informative; all numbers share one unit."},
+  "parts": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["name"],
+    "anyOf": [{"required": ["boxes"]}, {"required": ["bounds"]}],
+    "additionalProperties": false,
+    "properties": {
+     "name": {"type": "string", "minLength": 1},
+     "boxes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/box"}, "description": "Collision proxies, world space, assembled pose."},
+     "bounds": {"$ref": "#/$defs/box", "description": "Visual bounds used for framing; defaults to the hull of boxes."},
+     "assembly": {"type": "string", "description": "Sub-assembly path such as display or main/camera. Moves as one, then opens."},
+     "group": {"type": "string", "description": "Identical parts that move together and stay together, such as screws."},
+     "anchor": {"type": "boolean", "description": "The part that stays still at its level."},
+     "axis": {"type": "string", "pattern": "^[+-][XYZ]$", "description": "Forced removal direction."},
+     "ignore": {"type": "array", "items": {"type": "string"}, "description": "Parts whose overlap with this one is intended."},
+     "gap_scale": {"type": "number", "exclusiveMinimum": 0, "description": "Multiplier on the gap for this unit."}
+    }
+   }
+  }
+ },
+ "$defs": {"box": {"type": "array", "items": {"type": "number"}, "minItems": 6, "maxItems": 6}}
+}

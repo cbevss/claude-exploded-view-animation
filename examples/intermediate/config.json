@@ -1,0 +1,11 @@
+{
+ "view_elevation": 24,
+ "reveal": 0.5,
+ "overlap": 0.55,
+ "easing": "smootherstep",
+ "explode_seconds": 2.0,
+ "hold_start_seconds": 0.25,
+ "hold_seconds": 1.0,
+ "reassemble_seconds": 1.5,
+ "tail_seconds": 0.25
+}
